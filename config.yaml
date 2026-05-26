@@ -1,0 +1,95 @@
+# experiment: real_experiment_03_fringe
+# exp_desc: "DualDecoderUHRNet Fringe Order Estimation using SAM2-style TotalLoss on DATA12"
+# dataset_type: DATA12
+# network: DualDecoderUHRNet
+# loss_type: TotalLoss
+# log_dir: ./Logs/
+
+# # -------------------------------
+# # Network Keyword Arguments
+# # -------------------------------
+# N_kwargs:
+#   in_channels: 3
+#   # img_size: 512
+#   # deep_supervision: false
+#   # output classes injected automatically by trainer
+#   # TransUNet uses n_classes dynamically
+
+# # -------------------------------
+# # Dataset Configuration
+# # -------------------------------
+# ds:
+#   data_path: /mnt/DATA/TIH/Desktop/GenDATA12/phase_wrapp_input
+#   height: 512
+#   width: 512
+#   normalize_depth: false
+#   base_filters: 32
+#   k_shift: 1
+#   # fringes: 5
+#   img_size: 512
+
+# # -------------------------------
+# # Training Hyperparameters
+# # -------------------------------
+# batch_size: 8
+# epochs: 200
+# log_every_steps: 10
+# patience: 20
+# num_workers: 4
+
+# # -------------------------------
+# # Optimizer & Scheduler
+# # -------------------------------
+# lr: 3.0e-4
+# decay_params: 1.0e-4
+# no_decay_params: 0.0
+# betas: [0.9, 0.99]
+# warmup_ratio: 0.10
+
+# # -------------------------------
+# # Loss Weights (SAM2 style)
+# # -------------------------------
+# loss_weights:
+#   focal: 0.5
+#   dice: 0.5
+#   rmse: 0.5
+#   edge: 0.3
+
+experiment: shadow_experiment_05_fringe
+exp_desc: "shadow_experiment_05_fringe: L_Unet Fringe Order Estimation using SAM2-style TotalLoss on DATA12"
+dataset_type: shadow_DATA12
+network: L_UNetpp
+loss_type: TotalLoss
+log_dir: ./Logs/
+
+N_kwargs:
+  in_channels: 3
+  # base_ch: 44
+
+ds:
+  data_path: /mnt/DATA/TIH/Desktop/GenDATA12/wrapped_phase_shadow_restructured
+  height: 512
+  width: 512
+  normalize_depth: false
+  base_filters: 32
+  k_shift: 1
+  img_size: 512
+
+batch_size: 32
+
+epochs: 200
+log_every_steps: 10
+patience: 20
+num_workers: 4
+
+lr: 1.0e-5
+decay_params: 1.0e-4
+no_decay_params: 0.0
+betas: [0.9, 0.99]
+warmup_ratio: 0.10
+
+loss_weights:
+  focal: 1.0
+  dice: 1.0
+  rmse: 1.0
+  edge: 0.3

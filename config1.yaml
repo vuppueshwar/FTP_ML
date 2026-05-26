@@ -1,0 +1,7 @@
+network: MKDA_UNet
+
+ds:
+  height: 512
+  width: 512
+
+N_kwargs: {}
